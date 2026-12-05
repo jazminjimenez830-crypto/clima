@@ -1,0 +1,613 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+    color-scheme: light;
+    font-family: "DM Sans", "Segoe UI", sans-serif;
+    color: #24211f;
+    background: #fff8f2;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    --ink: #24211f;
+    --muted: #716761;
+    --accent: #e96845;
+    --line: rgba(36, 33, 31, 0.17);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 38px 24px 28px;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 82% 0%, rgba(251, 177, 139, 0.36), transparent 34rem),
+        linear-gradient(145deg, #fffaf5 0%, #fff4eb 52%, #f9e9df 100%);
+}
+
+.contenedor {
+    width: min(100%, 760px);
+    margin: 0 auto;
+}
+
+.encabezado {
+    margin-bottom: 25px;
+}
+
+.encabezado-texto {
+    text-align: left;
+}
+
+.sobretitulo,
+.ahora {
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.encabezado h1 {
+    margin: 3px 0;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(22px, 4vw, 29px);
+    font-weight: 600;
+    letter-spacing: -1.3px;
+}
+
+.introduccion {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.busqueda {
+    max-width: 580px;
+    margin: 0 auto 15px;
+}
+
+.busqueda label {
+    display: block;
+    margin: 0 0 7px 3px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.busqueda-controles {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 54px;
+    padding: 5px 6px 5px 15px;
+    border: 1px solid rgba(89, 64, 51, 0.17);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 8px 24px rgba(109, 66, 45, 0.06);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.busqueda-icono {
+    color: #81736b;
+    font-size: 25px;
+    line-height: 1;
+    transform: rotate(-20deg);
+}
+
+input,
+button {
+    font: inherit;
+}
+
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+input::placeholder {
+    color: #a1948d;
+}
+
+.busqueda-controles:focus-within {
+    border-color: rgba(217, 101, 69, 0.68);
+    box-shadow: 0 0 0 3px rgba(233, 104, 69, 0.11);
+}
+
+button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 0 17px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--ink);
+    color: #fffaf6;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform 180ms ease, background 180ms ease;
+}
+
+button span {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    background: var(--accent);
+}
+
+button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(233, 104, 69, 0.5);
+    outline-offset: 3px;
+}
+
+.estado {
+    min-height: 20px;
+    margin: 0 0 10px 3px;
+    color: #716761;
+    font-size: 12px;
+}
+
+.resultado[hidden] {
+    display: none;
+}
+
+.resultado:not([hidden]) {
+    display: grid;
+    gap: 15px;
+}
+
+.tarjeta {
+    overflow: hidden;
+    border: 1px solid rgba(88, 57, 43, 0.12);
+    border-radius: 27px;
+    background: rgba(255, 255, 255, 0.76);
+    box-shadow: 0 18px 48px rgba(120, 74, 48, 0.08);
+}
+
+.clima-tarjeta {
+    position: relative;
+    padding: 25px 30px 17px;
+    border-color: rgba(197, 117, 81, 0.19);
+    background:
+        radial-gradient(ellipse at 77% 17%, rgba(255, 226, 189, 0.47), transparent 43%),
+        linear-gradient(155deg, #f0835e 0%, #f8a17b 34%, #f8c5a8 62%, #fff1e5 100%);
+}
+
+.clima-tarjeta::before {
+    position: absolute;
+    top: -118px;
+    right: -80px;
+    width: 340px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(255, 238, 210, 0.35);
+    content: "";
+    filter: blur(35px);
+    pointer-events: none;
+}
+
+.clima-encabezado,
+.ubicacion-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.clima-encabezado {
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+}
+
+.ubicacion-wrap {
+    min-width: 0;
+    gap: 8px;
+}
+
+.pin-icono {
+    color: rgba(36, 33, 31, 0.72);
+    font-size: 19px;
+}
+
+#ubicacion {
+    overflow: hidden;
+    margin: 0;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(14px, 2.5vw, 18px);
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.etiqueta-actual {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border: 1px solid rgba(36, 33, 31, 0.14);
+    border-radius: 20px;
+    background: rgba(255, 250, 245, 0.28);
+    color: rgba(36, 33, 31, 0.76);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.etiqueta-actual span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #527d50;
+}
+
+.clima-principal {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 245px;
+    padding: 11px 22px 15px;
+}
+
+.icono-wrap {
+    display: grid;
+    width: min(42%, 235px);
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 247, 232, 0.38), transparent 69%);
+}
+
+#icono {
+    filter: drop-shadow(0 10px 14px rgba(123, 66, 42, 0.12));
+    font-size: clamp(86px, 16vw, 135px);
+    line-height: 1;
+}
+
+.clima-resumen {
+    min-width: 0;
+    flex: 1;
+    text-align: right;
+}
+
+.ahora {
+    margin-bottom: 1px;
+    color: rgba(36, 33, 31, 0.64);
+    font-size: 10px;
+    letter-spacing: 2.4px;
+}
+
+.temperatura {
+    margin: -13px 0 -7px;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(76px, 14vw, 120px);
+    font-weight: 500;
+    letter-spacing: -9px;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.descripcion {
+    margin: 4px 0 0;
+    color: rgba(36, 33, 31, 0.78);
+    font-size: 16px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.datos {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+}
+
+.dato {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 15px 13px 13px;
+}
+
+.dato + .dato {
+    border-left: 1px solid var(--line);
+}
+
+.dato-icono {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid rgba(36, 33, 31, 0.12);
+    border-radius: 11px;
+    background: rgba(255, 250, 245, 0.3);
+    color: rgba(36, 33, 31, 0.8);
+    font-size: 20px;
+}
+
+.dato-etiqueta,
+.dato strong {
+    display: block;
+}
+
+.dato-etiqueta {
+    overflow: hidden;
+    color: rgba(36, 33, 31, 0.68);
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dato strong {
+    margin-top: 3px;
+    font-family: "Manrope", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.actualizacion {
+    position: relative;
+    margin: 0;
+    padding: 11px 2px 0;
+    border-top: 1px solid rgba(36, 33, 31, 0.1);
+    color: rgba(36, 33, 31, 0.62);
+    font-size: 10px;
+    text-align: right;
+}
+
+.pronostico-tarjeta {
+    padding: 20px 24px 22px;
+}
+
+.titulo-seccion {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 14px;
+    color: #51443d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.55px;
+}
+
+.titulo-seccion > span {
+    color: var(--accent);
+    font-size: 18px;
+    line-height: 1;
+}
+
+.pronostico-diario {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.pronostico-dia {
+    display: grid;
+    justify-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 14px 8px 12px;
+    border: 1px solid rgba(89, 64, 51, 0.1);
+    border-radius: 16px;
+    background: #fffaf6;
+    transition: transform 180ms ease, background 180ms ease;
+}
+
+.pronostico-dia:hover {
+    transform: translateY(-2px);
+    background: #fff3e9;
+}
+
+.pronostico-dia h3 {
+    margin: 0;
+    color: #6a5a51;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.pronostico-icono {
+    font-size: 31px;
+    line-height: 1.2;
+}
+
+.dia-temperaturas {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 0;
+    font-family: "Manrope", sans-serif;
+}
+
+.dia-temperaturas strong {
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.dia-temperaturas span {
+    color: #998a80;
+    font-size: 14px;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 22px;
+    color: #85766d;
+    font-size: 10px;
+}
+
+footer a {
+    color: #5b4034;
+    text-decoration-color: rgba(91, 64, 52, 0.42);
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 25px 16px 21px;
+    }
+
+    .encabezado {
+        margin-bottom: 20px;
+    }
+
+    .encabezado-texto {
+        max-width: 100%;
+    }
+
+    .encabezado h1 {
+        font-size: clamp(20px, 5vw, 26px);
+    }
+
+    .introduccion {
+        font-size: 11px;
+    }
+
+    .clima-tarjeta {
+        padding: 20px 17px 15px;
+        border-radius: 23px;
+    }
+
+    .clima-principal {
+        min-height: 205px;
+        padding: 8px 3px 12px;
+    }
+
+    .icono-wrap {
+        width: 42%;
+    }
+
+    #icono {
+        font-size: clamp(78px, 19vw, 108px);
+    }
+
+    .temperatura {
+        font-size: clamp(64px, 15vw, 92px);
+        letter-spacing: -6px;
+    }
+
+    .descripcion {
+        font-size: 14px;
+    }
+
+    .dato {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 7px;
+        padding: 12px 9px;
+    }
+
+    .dato-icono {
+        flex-basis: 31px;
+        width: 31px;
+        height: 31px;
+    }
+
+    .dato-etiqueta {
+        font-size: 9px;
+    }
+
+    .dato strong {
+        font-size: 14px;
+    }
+
+    .pronostico-tarjeta {
+        padding: 18px 15px;
+    }
+}
+
+@media (max-width: 390px) {
+    body {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .encabezado {
+        gap: 12px;
+    }
+
+    .sobretitulo {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .busqueda-controles {
+        gap: 7px;
+        padding-left: 11px;
+    }
+
+    button {
+        gap: 6px;
+        padding: 0 11px;
+    }
+
+    .clima-principal {
+        min-height: 180px;
+        gap: 7px;
+    }
+
+    .temperatura {
+        font-size: clamp(56px, 14vw, 68px);
+        letter-spacing: -4px;
+    }
+
+    .descripcion {
+        font-size: 12px;
+    }
+
+    .dato {
+        padding-right: 6px;
+        padding-left: 6px;
+    }
+
+    .pronostico-diario {
+        gap: 7px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
